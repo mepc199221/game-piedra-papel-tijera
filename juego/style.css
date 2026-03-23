@@ -1,0 +1,191 @@
+:root {
+    --yellow: #ffdf00;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --gray: #404040;
+}
+
+body {
+    background-color: var(--dark);
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    background: var(--card);
+    padding: 2rem;
+    border: 2px solid var(--yellow);
+    border-radius: 8px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 223, 0, 0.2);
+}
+
+h1 { color: var(--yellow); font-size: 1.4rem; letter-spacing: 3px; }
+
+.settings-bar {
+    font-size: 0.8rem;
+    color: var(--yellow);
+    margin: 10px 0;
+}
+
+.settings-bar select {
+    background: #000;
+    color: var(--yellow);
+    border: 1px solid var(--yellow);
+    padding: 3px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.historical-stats {
+    background: #000;
+    font-size: 0.75rem;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    color: #ccc;
+    border: 1px dotted var(--gray);
+}
+
+.stat {
+    color: var(--yellow);
+    font-weight: bold;
+}
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    background: #000;
+    padding: 10px;
+    margin: 15px 0;
+    border-left: 4px solid var(--yellow);
+}
+
+.score-num { font-size: 2rem; color: white; font-weight: bold; }
+.label { font-size: 0.7rem; color: var(--yellow); display: block; }
+
+.buttons { display: flex; gap: 10px; margin-bottom: 20px; }
+
+.buttons button {
+    flex: 1;
+    background: #222;
+    border: 1px solid var(--gray);
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-radius: 4px;
+}
+
+.buttons button:hover {
+    background: var(--yellow);
+    color: black;
+}
+
+
+.buttons button img {
+    width: 35px; 
+    height: 35px;
+    display: block;
+    margin: 0 auto 5px;
+}
+
+.battle-field {
+    background: #000;
+    padding: 15px;
+    border: 1px dashed var(--gray);
+}
+
+.icon-placeholder img {
+    width: 30px;
+    height: 30px;
+}
+
+#result-label {
+    margin-top: 10px;
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+#reset {
+    margin-top: 15px;
+    background: none;
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    padding: 8px;
+    cursor: pointer;
+    display: none;
+    transition: 0.2s;
+}
+
+#reset:hover {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+/* --- ANIMACIONES DE COMBATE --- */
+.shake {
+    animation: shakeEffect 0.3s infinite;
+}
+
+@keyframes shakeEffect {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    25% { transform: translate(-2px, -1px) rotate(-3deg); }
+    50% { transform: translate(2px, -2px) rotate(3deg); }
+    75% { transform: translate(-1px, 2px) rotate(-1deg); }
+    100% { transform: translate(1px, -1px) rotate(0deg); }
+}
+
+/* --- BORDES DINÁMICOS DE RESULTADO --- */
+.battle-field {
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.battle-field.win-border {
+    border-color: #00ff00 !important;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+}
+
+.battle-field.lose-border {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+.battle-field.tie-border {
+    border-color: #aaaaaa !important;
+    box-shadow: 0 0 15px rgba(170, 170, 170, 0.4);
+}
+
+.icon-placeholder img {
+    transition: transform 0.2s;
+}
+
+/* --- RESPONSIVIDAD Y ACCESIBILIDAD --- */
+@media (max-width: 400px) {
+    .game-container {
+        width: 90%;
+        padding: 1rem;
+    }
+    .buttons {
+        gap: 5px;
+    }
+    .buttons button {
+        padding: 6px;
+        font-size: 0.8rem;
+    }
+    .buttons button img {
+        width: 25px;
+        height: 25px;
+    }
+    .score-num {
+        font-size: 1.5rem;
+    }
+    h1 {
+        font-size: 1.2rem;
+    }
+}

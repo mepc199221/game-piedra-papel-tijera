@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel o Tijera - Cyber Yellow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>SISTEMA DE COMBATE</h1>
+        
+        <div class="settings-bar">
+            Jugamos al mejor de: 
+            <select id="meta-select">
+                <option value="1">1 Punto</option>
+                <option value="3" selected>3 Puntos</option>
+                <option value="5">5 Puntos</option>
+            </select>
+        </div>
+
+        <div class="historical-stats">
+            🏆 Historial - Ganadas: <span id="hist-ganadas" class="stat">0</span> | Perdidas: <span id="hist-perdidas" class="stat">0</span>
+        </div>
+
+        <div class="scoreboard">
+            <div class="score-box">
+                <span class="label">JUGADOR</span>
+                <span id="victorias" class="score-num">0</span>
+            </div>
+            <div class="score-box">
+                <span class="label">COMPUTADORA</span> <span id="perdidas" class="score-num">0</span>
+            </div>
+        </div>
+        
+        <div class="buttons" role="group" aria-label="Controles del Juego">
+            <button id="btn-piedra" aria-label="Elegir Piedra">
+                <img src="assets/images/piedra.png" alt="Piedra">
+                <span>Piedra</span>
+            </button>
+            <button id="btn-papel" aria-label="Elegir Papel">
+                <img src="assets/images/papel.png" alt="Papel">
+                <span>Papel</span>
+            </button>
+            <button id="btn-tijera" aria-label="Elegir Tijera">
+                <img src="assets/images/tijera.png" alt="Tijera">
+                <span>Tijera</span>
+            </button>
+        </div>
+
+        <div class="battle-field" id="battle-field" aria-live="polite">
+            <div class="choices-display">
+                <div class="choice">TÚ <div id="user-choice" class="icon-placeholder" aria-hidden="true">?</div></div>
+                <div class="vs" aria-hidden="true">VS</div>
+                <div class="choice">PC <div id="pc-choice" class="icon-placeholder" aria-hidden="true">?</div></div>
+            </div>
+            <div id="result-label" aria-live="assertive">ESPERANDO JUGADA...</div>
+        </div>
+        
+        <button id="reset">REINICIAR SISTEMA</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
